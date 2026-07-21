@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ανάπτυξη στην Έκταση Μελκονιάν — Διπλωματική Εργασία | Κωνσταντίνος Χριστοδούλου</title>
+<meta name="description" content="Διπλωματική εργασία αρχιτεκτονικής, ΕΜΠ 2026 — Ανάπτυξη στην έκταση Μελκονιάν, Αγλαντζιά, Λευκωσία. Diploma thesis, NTUA 2026 — Development on the Melkonian grounds, Nicosia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f7; --ink:#1c1c1c; --muted:#6b6b6b; --line:#e2dfda; --accent:#44584a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* language */
+[lang-en] body{}
+.en{display:none}
+body.lang-en .gr{display:none}
+body.lang-en .en{display:block}
+body.lang-en span.en,body.lang-en a.en{display:inline}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:rgba(250,249,247,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;text-decoration:none}
+nav{display:flex;gap:1.4rem;align-items:center}
+nav a{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+#langBtn{border:1px solid var(--line);background:none;font:inherit;font-size:.72rem;letter-spacing:.1em;padding:.3rem .7rem;cursor:pointer;color:var(--muted)}
+#langBtn:hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:800px){nav a.navlink{display:none}}
+
+/* hero — ολόκληρη η εικόνα, χωρίς κόψιμο */
+.hero{position:relative;margin-top:3.2rem}
+.hero img{width:100%;height:auto}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,249,247,0) 55%,rgba(250,249,247,.9) 92%);pointer-events:none}
+.hero-text{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:0 2rem 2.8rem;max-width:1100px;margin:0 auto;width:100%}
+.hero-text.anim{transition:transform .65s cubic-bezier(.22,.8,.3,1),opacity .7s ease}
+.hero-text.pinned{position:fixed;z-index:40}
+.hero-text.hid{transform:translateY(115%);opacity:0}
+@media(max-width:800px){
+  .hero::after{display:none}
+  .hero-text{position:static;padding:1.6rem 1.1rem 0}
+  .hero-text.anim{transition:none}
+  .hero-text.pinned{position:static}
+  .hero-text.hid{transform:none;opacity:1}
+}
+.hero-text .kicker{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;font-weight:500}
+h1{font-size:clamp(1.7rem,4.5vw,3.2rem);font-weight:300;letter-spacing:.02em;line-height:1.2;text-wrap:balance}
+.hero-text .sub{margin-top:.8rem;font-size:clamp(.95rem,2vw,1.15rem);color:var(--muted)}
+.hero-text .meta{margin-top:1.6rem;font-size:.8rem;letter-spacing:.08em;color:var(--muted)}
+
+/* layout */
+main{max-width:1100px;margin:0 auto;padding:0 2rem}
+.intro{padding:5rem 0 2rem;max-width:760px}
+.intro p{margin-bottom:1.2rem;font-size:1.02rem}
+.intro strong{font-weight:500}
+.facts{display:flex;flex-wrap:wrap;gap:2.5rem;padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
+.fact .k{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.fact .v{font-size:.95rem;font-weight:400}
+
+section.chapter{padding:4.5rem 0 1rem}
+.ch-head{display:flex;align-items:baseline;gap:1.2rem;border-top:1px solid var(--ink);padding-top:1.2rem;margin-bottom:1rem}
+.ch-num{font-size:.8rem;letter-spacing:.15em;color:var(--accent);font-weight:500}
+h2{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:300;letter-spacing:.02em}
+.ch-desc{max-width:680px;color:var(--muted);font-size:.95rem;margin-bottom:2.2rem}
+
+/* panels */
+.feature{margin:0 0 1.6rem}
+.grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:1.6rem 1.4rem;margin-bottom:1.6rem}
+.grid figure.panel{width:31.5%}
+@media(max-width:700px){
+  .grid figure.panel{width:47% !important}
+  .grid figure.panel.full{width:100% !important}
+}
+figure.panel{cursor:zoom-in}
+figure.panel .imgwrap{background:#fff;border:1px solid var(--line);overflow:hidden}
+figure.panel img{width:100%;height:auto;transition:transform .5s ease}
+figure.panel:hover img{transform:scale(1.02)}
+figcaption{margin-top:.55rem;font-size:.78rem;color:var(--muted);letter-spacing:.03em;display:flex;justify-content:space-between;gap:1rem}
+figcaption .n{color:#b5b0a8}
+.feature figcaption{font-size:.82rem}
+
+/* footer */
+footer{margin-top:5rem;border-top:1px solid var(--line);padding:3rem 2rem 4rem}
+.foot-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;font-size:.85rem;color:var(--muted)}
+.foot-in .name{color:var(--ink);font-weight:400}
+footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:100;background:rgba(20,20,19,.96);display:none;flex-direction:column}
+#lb.open{display:flex}
+#lb-top{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.2rem;color:#cfcbc4;font-size:.8rem;letter-spacing:.05em;flex:0 0 auto}
+#lb-top button{background:none;border:1px solid #555;color:#cfcbc4;font:inherit;padding:.35rem .8rem;cursor:pointer;margin-left:.5rem}
+#lb-top button:hover{border-color:#fff;color:#fff}
+#lb-stage{flex:1;overflow:hidden;position:relative;touch-action:none;cursor:grab}
+#lb-stage.grabbing{cursor:grabbing}
+#lb-img{position:absolute;top:0;left:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none}
+.lb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:rgba(0,0,0,.35);border:none;color:#eee;font-size:1.6rem;padding:.6rem 1rem;cursor:pointer;line-height:1}
+.lb-arrow:hover{background:rgba(0,0,0,.6)}
+#lb-prev{left:0}#lb-next{right:0}
+#lb-hint{position:absolute;bottom:.8rem;left:50%;transform:translateX(-50%);color:#8f8b85;font-size:.72rem;letter-spacing:.08em;pointer-events:none}
+@media(max-width:600px){main{padding:0 1.1rem}.hero-text{padding:0 1.1rem 3rem}header{padding:.8rem 1.1rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">
+    <span class="gr">Κ. ΧΡΙΣΤΟΔΟΥΛΟΥ</span><span class="en">C. CHRISTODOULOU</span>
+  </a>
+  <nav>
+    <a class="navlink" href="#c1"><span class="gr">Εισαγωγή</span><span class="en">Introduction</span></a>
+    <a class="navlink" href="#c2"><span class="gr">Ανάλυση</span><span class="en">Analysis</span></a>
+    <a class="navlink" href="#c3"><span class="gr">Πρόταση</span><span class="en">Proposal</span></a>
+    <a class="navlink" href="#c4">1:500</a>
+    <a class="navlink" href="#c5">1:250</a>
+    <button id="langBtn">EN</button>
+  </nav>
+</header>
+
+<div class="hero" id="top">
+  <img src="img/web/0-1-exofyllo.jpg" alt="Εξώφυλλο διπλωματικής" fetchpriority="high">
+  <div class="hero-text">
+    <div class="kicker gr">Διπλωματική Εργασία · ΕΜΠ · Ιούνιος 2026</div>
+    <div class="kicker en">Diploma Thesis · NTUA Athens · June 2026</div>
+    <h1 class="gr">Ανάπτυξη στην Έκταση Μελκονιάν<br>Από τον Τρόπο Ζωής στον Σχεδιασμό</h1>
+    <h1 class="en">Development on the Melkonian Grounds<br>From Way of Life to Design</h1>
+    <p class="sub gr">Ένα νέο μοντέλο κατοίκησης στις δυτικές πύλες της Αγλαντζιάς, Λευκωσία</p>
+    <p class="sub en">A new model of dwelling at the western gates of Aglantzia, Nicosia</p>
+    <p class="meta gr">Χριστοδούλου Κωνσταντίνος — Εθνικό Μετσόβιο Πολυτεχνείο</p>
+    <p class="meta en">Constantinos Christodoulou — National Technical University of Athens</p>
+  </div>
+</div>
+<script>
+/* πριν την πρώτη ζωγραφική: κρυμμένος χωρίς animation, ώστε να μην «πέφτει» στο load */
+(function(){
+  var ht=document.querySelector('.hero-text');
+  if(window.innerWidth>800 && window.scrollY<=2){ ht.classList.add('pinned','hid'); }
+})();
+</script>
+
+<main>
+
+<div class="intro">
+  <div class="gr">
+    <p>Η διπλωματική εξετάζει τον μετασχηματισμό του αστικού τοπίου της Λευκωσίας μέσα από τη συγκριτική ανάγνωση δύο μοντέλων κατοίκησης: το πυκνό ιστορικό κέντρο και τα οριζόντια εξαπλωμένα προάστια. Το <strong>66% του πληθυσμού</strong> ζει σήμερα στους προαστιακούς δήμους με χαμηλό συντελεστή δόμησης, αναζητώντας έναν απλό, παραδοσιακό τρόπο ζωής.</p>
+    <p>Με αφετηρία αυτή την παρατήρηση, η εργασία προτείνει αρχιτεκτονική και αστική παρέμβαση στην έκταση του <strong>Εκπαιδευτικού Ινστιτούτου Μελκονιάν</strong> (ιδρ. 1926, αρμενική κοινότητα Λευκωσίας) και στο γειτνιάζον <strong>Δάσος της Μνήμης</strong> — έναν τόπο υψηλής ιστορικής και μνημονικής αξίας στη συμβολή των λεωφόρων Λεμεσού και Κυρηνείας: ένα μοντέλο ανάπτυξης που μεταφράζει τον τρόπο ζωής του προαστίου σε συλλογική, πυκνότερη μορφή κατοίκησης.</p>
+  </div>
+  <div class="en">
+    <p>The thesis examines the transformation of Nicosia's urban landscape through a comparative reading of two models of dwelling: the dense historic centre and the horizontally sprawling suburbs. Today, <strong>66% of the population</strong> lives in low-density suburban municipalities, in search of a simple, traditional way of life.</p>
+    <p>Taking this observation as its starting point, the project proposes an architectural and urban intervention on the grounds of the <strong>Melkonian Educational Institute</strong> (est. 1926, Armenian community of Nicosia) and the adjacent <strong>Forest of Memory</strong> — a site of high historical and commemorative value at the junction of Limassol and Kyrenia avenues: a development model that translates the suburban way of life into a collective, denser form of dwelling.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="k gr">Τοποθεσία</div><div class="k en">Location</div><div class="v gr">Αγλαντζιά, Λευκωσία</div><div class="v en">Aglantzia, Nicosia</div></div>
+    <div class="fact"><div class="k gr">Πρόγραμμα</div><div class="k en">Programme</div><div class="v gr">Κατοίκηση · Δημόσιος χώρος</div><div class="v en">Housing · Public space</div></div>
+    <div class="fact"><div class="k gr">Έτος</div><div class="k en">Year</div><div class="v">2026</div></div>
+    <div class="fact"><div class="k gr">Σχολή</div><div class="k en">School</div><div class="v gr">Αρχιτεκτόνων Μηχανικών ΕΜΠ</div><div class="v en">Architecture, NTUA</div></div>
+  </div>
+</div>
+
+<section class="chapter" id="c1">
+  <div class="ch-head"><span class="ch-num">01</span>
+    <h2><span class="gr">Εισαγωγή — Δύο Μοντέλα Κατοίκησης</span><span class="en">Introduction — Two Models of Dwelling</span></h2>
+  </div>
+  <p class="ch-desc gr">Η Μείζων Λευκωσία διαβάζεται ως πεδίο αντιπαράθεσης κέντρου και προαστίου: η ιστορική εξέλιξη του αστικού τοπίου και η συγκριτική εξέταση του διπόλου χωριό–πόλη.</p>
+  <p class="ch-desc en">Greater Nicosia is read as a field of tension between centre and suburb: the historical development of the urban landscape and a comparative study of the village–city dipole.</p>
+  <figure class="panel feature" data-slug="5-chorio-poli-2">
+    <div class="imgwrap"><img loading="lazy" src="img/web/5-chorio-poli-2.jpg" alt="Χωριό — Πόλη ΙΙ"></div>
+    <figcaption><span><span class="gr">Χωριό — Πόλη ΙΙ</span><span class="en">Village — City II</span></span><span class="n">05</span></figcaption>
+  </figure>
+  <div class="grid" data-section="1"></div>
+</section>
+
+<section class="chapter" id="c2">
+  <div class="ch-head"><span class="ch-num">02</span>
+    <h2><span class="gr">Ανάλυση — Αγλαντζιά &amp; Μελκονιάν</span><span class="en">Analysis — Aglantzia &amp; the Melkonian</span></h2>
+  </div>
+  <p class="ch-desc gr">Η περιοχή μελέτης στις δυτικές πύλες της Αγλαντζιάς: αστικός ιστός, χρήσεις γης, βιώσιμη κινητικότητα και η ιστορία του Ινστιτούτου Μελκονιάν με το Δάσος της Μνήμης.</p>
+  <p class="ch-desc en">The study area at the western gates of Aglantzia: urban fabric, land use, sustainable mobility, and the history of the Melkonian Institute and the Forest of Memory.</p>
+  <figure class="panel feature" data-slug="7-pinakida-aglatzia">
+    <div class="imgwrap"><img loading="lazy" src="img/web/7-pinakida-aglatzia.jpg" alt="Ανάλυση Αγλαντζιάς"></div>
+    <figcaption><span><span class="gr">Ανάλυση Αγλαντζιάς</span><span class="en">Aglantzia analysis</span></span><span class="n">07</span></figcaption>
+  </figure>
+  <div class="grid" data-section="2"></div>
+</section>
+
+<section class="chapter" id="c3">
+  <div class="ch-head"><span class="ch-num">03</span>
+    <h2><span class="gr">Πρόταση — Κεντρική Ιδέα</span><span class="en">Proposal — Central Idea</span></h2>
+  </div>
+  <p class="ch-desc gr">Ο διαγώνιος άξονας ως ραχοκοκαλιά της παρέμβασης· το όριο ιδιωτικού και δημόσιου, το δομημένο και το αδόμητο, οι εσωτερικές αυλές ως πυρήνες της συλλογικής κατοίκησης.</p>
+  <p class="ch-desc en">The diagonal axis as the backbone of the intervention; the boundary between private and public, built and unbuilt, and the internal courtyards as cores of collective dwelling.</p>
+  <figure class="panel feature" data-slug="13-1-1000-masterplan">
+    <div class="imgwrap"><img loading="lazy" src="img/web/13-1-1000-masterplan.jpg" alt="Masterplan 1:1000"></div>
+    <figcaption><span><span class="gr">Γενικό σχέδιο 1:1000</span><span class="en">Masterplan 1:1000</span></span><span class="n">13</span></figcaption>
+  </figure>
+  <div class="grid" data-section="3"></div>
+</section>
+
+<section class="chapter" id="c4">
+  <div class="ch-head"><span class="ch-num">04</span>
+    <h2><span class="gr">Κλίμακα 1:500</span><span class="en">Scale 1:500</span></h2>
+  </div>
+  <p class="ch-desc gr">Τοπογραφικό, κατόψεις ισογείου και ορόφου, εργαστήρια, το πράσινο ως εργαλείο χειρισμού του μικροκλίματος και όψεις του συνόλου.</p>
+  <p class="ch-desc en">Topographic plan, ground and upper floor plans, workshops, greenery as a tool for shaping the microclimate, and elevations of the ensemble.</p>
+  <figure class="panel feature" data-slug="17-topographic">
+    <div class="imgwrap"><img loading="lazy" src="img/web/17-topographic.jpg" alt="Τοπογραφικό 1:500"></div>
+    <figcaption><span><span class="gr">Τοπογραφικό 1:500</span><span class="en">Topographic plan 1:500</span></span><span class="n">17</span></figcaption>
+  </figure>
+  <div class="grid" data-section="4"></div>
+</section>
+
+<section class="chapter" id="c5">
+  <div class="ch-head"><span class="ch-num">05</span>
+    <h2><span class="gr">Κλίμακα 1:250 — 1:100</span><span class="en">Scale 1:250 — 1:100</span></h2>
+  </div>
+  <p class="ch-desc gr">Οι κατοικίες σε μεγέθυνση: κατόψεις, τομές, όψεις και η τυπολογία της κατοικίας με την εσωτερική αυλή.</p>
+  <p class="ch-desc en">The dwellings up close: plans, sections, elevations and the courtyard-house typology.</p>
+  <figure class="panel feature" data-slug="28-pinakida-katoikies-1">
+    <div class="imgwrap"><img loading="lazy" src="img/web/28-pinakida-katoikies-1.jpg" alt="Κατοικίες"></div>
+    <figcaption><span><span class="gr">Κατοικίες — όψεις, τομές, αξονομετρικό</span><span class="en">Dwellings — elevations, sections, axonometric</span></span><span class="n">28</span></figcaption>
+  </figure>
+  <div class="grid" data-section="5"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <div class="name gr">Χριστοδούλου Κωνσταντίνος — Αρχιτέκτων Μηχανικός</div>
+      <div class="name en">Constantinos Christodoulou — Architect</div>
+      <div class="gr">Διπλωματική εργασία, Σχολή Αρχιτεκτόνων Μηχανικών ΕΜΠ, 2026</div>
+      <div class="en">Diploma thesis, School of Architecture, NTUA, 2026</div>
+    </div>
+    <div>
+      <a href="mailto:chr.konstan@gmail.com">chr.konstan@gmail.com</a><br>
+      <a href="mailto:constantinoschr10@gmail.com">constantinoschr10@gmail.com</a><br>
+      <span class="gr">Πλήρης ανάλυση πινακίδων διαθέσιμη κατόπιν επικοινωνίας.</span>
+      <span class="en">Full-resolution panels available upon request.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true">
+  <div id="lb-top">
+    <span id="lb-cap"></span>
+    <span>
+      <button id="lb-zin">+</button><button id="lb-zout">−</button><button id="lb-fit" title="fit">⤢</button><button id="lb-close">✕</button>
+    </span>
+  </div>
+  <div id="lb-stage">
+    <img id="lb-img" alt="">
+    <button class="lb-arrow" id="lb-prev">‹</button>
+    <button class="lb-arrow" id="lb-next">›</button>
+    <div id="lb-hint" class="gr">κύλιση για zoom · σύρσιμο για μετακίνηση</div>
+    <div id="lb-hint2" class="en" style="position:absolute;bottom:.8rem;left:50%;transform:translateX(-50%);color:#8f8b85;font-size:.72rem;letter-spacing:.08em;pointer-events:none">scroll to zoom · drag to pan</div>
+  </div>
+</div>
+
+<script>
+/* wp = πλάτος % ανάλογο του φυσικού μεγέθους (Α0 οριζόντια = 31.5%) */
+const PANELS = [
+ {s:'1-pinakida-chartis-meiz-leykosias', n:'01', sec:1, wp:31.5, gr:'Χάρτης Μείζονος Λευκωσίας', en:'Map of Greater Nicosia'},
+ {s:'2-istoria', n:'02', sec:1, wp:31.5, gr:'Ιστορική εξέλιξη', en:'Historical development'},
+ {s:'3-kevin-lynch', n:'03', sec:1, wp:31.5, gr:'Ανάγνωση κατά Kevin Lynch', en:'Reading through Kevin Lynch'},
+ {s:'4-chorio-poli', n:'04', sec:1, wp:31.5, gr:'Χωριό — Πόλη Ι', en:'Village — City I'},
+ {s:'6-aglantzia', n:'06', sec:2, wp:31.5, gr:'Αγλαντζιά — αστικός ιστός', en:'Aglantzia — urban fabric'},
+ {s:'8-viosimi-anaptyxi', n:'08', sec:2, wp:15.3, gr:'Βιώσιμη ανάπτυξη', en:'Sustainable development'},
+ {s:'9-melkonian', n:'09', sec:2, wp:15.7, gr:'Το Ινστιτούτο Μελκονιάν', en:'The Melkonian Institute'},
+ {s:'10-chriseis-gis', n:'10', sec:2, wp:26.7, gr:'Χρήσεις γης', en:'Land use'},
+ {s:'11-pinakida-axonas', n:'11', sec:3, wp:31.5, gr:'Ο διαγώνιος άξονας', en:'The diagonal axis'},
+ {s:'12-orio', n:'12', sec:3, wp:31.5, gr:'Όριο ιδιωτικού — δημόσιου', en:'Private — public boundary'},
+ {s:'14-1-1000-masterplan-2', n:'14', sec:3, wp:31.5, gr:'Γενικό σχέδιο 1:1000 ΙΙ', en:'Masterplan 1:1000 II'},
+ {s:'15-essoterikes-ayles', n:'15', sec:3, wp:31.5, gr:'Εσωτερικές αυλές', en:'Internal courtyards'},
+ {s:'16-teras', n:'16', sec:3, wp:15.7, gr:'Κλειστά — ανοιχτά', en:'Closed — open'},
+ {s:'17-prasino', n:'17β', sec:4, wp:22.3, gr:'Πράσινο — φύτευση', en:'Landscape — planting'},
+ {s:'18-1-500-isogio', n:'18', sec:4, wp:31.5, gr:'Κάτοψη ισογείου 1:500', en:'Ground floor plan 1:500'},
+ {s:'19-1-500-a-orofos', n:'19', sec:4, wp:31.5, gr:'Κάτοψη Α΄ ορόφου 1:500', en:'First floor plan 1:500'},
+ {s:'20-1-500-ergastiria', n:'20', sec:4, wp:24.3, gr:'Εργαστήρια 1:500', en:'Workshops 1:500'},
+ {s:'21-opis-1-500', n:'21', sec:4, wp:31.5, gr:'Όψεις 1:500', en:'Elevations 1:500'},
+ {s:'25-1-250-isogeio', n:'25', sec:5, wp:31.5, gr:'Κάτοψη ισογείου 1:250', en:'Ground floor plan 1:250'},
+ {s:'26-1-250-orofos', n:'26', sec:5, wp:31.5, gr:'Κάτοψη ορόφου 1:250', en:'Upper floor plan 1:250'},
+ {s:'29-1-100', n:'29', sec:5, wp:22.3, gr:'Τυπολογία κατοικίας 1:100', en:'Dwelling typology 1:100'},
+ {s:'27-1-250-section', n:'27', sec:5, wp:100, full:true, web:true, gr:'Τομή 1:250', en:'Section 1:250'}
+];
+const FEATURED = [
+ {s:'5-chorio-poli-2', n:'05', gr:'Χωριό — Πόλη ΙΙ', en:'Village — City II'},
+ {s:'7-pinakida-aglatzia', n:'07', gr:'Ανάλυση Αγλαντζιάς', en:'Aglantzia analysis'},
+ {s:'13-1-1000-masterplan', n:'13', gr:'Γενικό σχέδιο 1:1000', en:'Masterplan 1:1000'},
+ {s:'17-topographic', n:'17', gr:'Τοπογραφικό 1:500', en:'Topographic plan 1:500'},
+ {s:'28-pinakida-katoikies-1', n:'28', gr:'Κατοικίες — όψεις, τομές, αξονομετρικό', en:'Dwellings — elevations, sections, axonometric'}
+];
+
+/* build grids */
+document.querySelectorAll('.grid').forEach(g=>{
+  const sec = +g.dataset.section;
+  PANELS.filter(p=>p.sec===sec).forEach(p=>{
+    const f = document.createElement('figure');
+    f.className='panel'+(p.full?' full':''); f.dataset.slug=p.s;
+    f.style.width=p.wp+'%';
+    const tier=p.web?'web':'thumb';
+    f.innerHTML = `<div class="imgwrap"><img loading="lazy" src="img/${tier}/${p.s}.jpg" alt="${p.gr}"></div>
+      <figcaption><span><span class="gr">${p.gr}</span><span class="en">${p.en}</span></span><span class="n">${p.n}</span></figcaption>`;
+    g.appendChild(f);
+  });
+});
+
+/* ordered list for lightbox navigation (presentation order) */
+const ALL = [...PANELS, ...FEATURED].sort((a,b)=>{
+  const ka=a.n.replace(/[^0-9]/g,''), kb=b.n.replace(/[^0-9]/g,'');
+  return (+ka)-(+kb) || a.n.localeCompare(b.n);
+});
+
+/* η σελίδα ανοίγει πάντα στην αρχή — αγνόησε τυχόν #άγκυρα στο λινκ */
+if(location.hash){
+  history.replaceState(null,'',location.pathname+location.search);
+  window.scrollTo(0,0);
+  setTimeout(()=>window.scrollTo(0,0),1);
+}
+/* η πλοήγηση κάνει scroll χωρίς να γράφει #άγκυρα στη διεύθυνση */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth'});
+    else if(a.getAttribute('href')==='#top')window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* τίτλος εξωφύλλου: πετάγεται από κάτω στο scroll, σταματά στην αφετηρία του */
+const heroEl=document.querySelector('.hero'), heroText=document.querySelector('.hero-text');
+function heroScroll(){
+  if(window.innerWidth<=800){heroText.classList.remove('pinned','hid');return;}
+  const heroBottom=heroEl.offsetTop+heroEl.offsetHeight;
+  const viewBottom=window.scrollY+window.innerHeight;
+  if(window.scrollY<=2){heroText.classList.add('pinned','hid');}
+  else if(viewBottom<heroBottom){heroText.classList.add('pinned');heroText.classList.remove('hid');}
+  else{heroText.classList.remove('pinned','hid');}
+}
+window.addEventListener('scroll',heroScroll,{passive:true});
+window.addEventListener('resize',heroScroll);
+heroScroll();
+/* ενεργοποίηση animation μετά την πρώτη ζωγραφική */
+requestAnimationFrame(()=>requestAnimationFrame(()=>heroText.classList.add('anim')));
+
+/* language toggle */
+const btn = document.getElementById('langBtn');
+btn.addEventListener('click',()=>{
+  document.body.classList.toggle('lang-en');
+  const en = document.body.classList.contains('lang-en');
+  btn.textContent = en ? 'ΕΛ' : 'EN';
+  document.documentElement.lang = en ? 'en' : 'el';
+});
+
+/* lightbox */
+const lb=document.getElementById('lb'), stage=document.getElementById('lb-stage'),
+      im=document.getElementById('lb-img'), cap=document.getElementById('lb-cap');
+let idx=0, scale=1, minScale=1, tx=0, ty=0, natW=0, natH=0;
+
+function apply(){ im.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`; }
+function clampPan(){
+  const sw=stage.clientWidth, sh=stage.clientHeight, w=natW*scale, h=natH*scale;
+  tx = w<=sw ? (sw-w)/2 : Math.min(0,Math.max(sw-w,tx));
+  ty = h<=sh ? (sh-h)/2 : Math.min(0,Math.max(sh-h,ty));
+}
+function fit(){
+  const sw=stage.clientWidth, sh=stage.clientHeight;
+  minScale=Math.min(sw/natW, sh/natH); scale=minScale;
+  tx=(sw-natW*scale)/2; ty=(sh-natH*scale)/2; apply();
+}
+function show(i){
+  idx=(i+ALL.length)%ALL.length;
+  const p=ALL[idx];
+  const en=document.body.classList.contains('lang-en');
+  cap.textContent=`${p.n} — ${en?p.en:p.gr}`;
+  im.src='';
+  im.src=`img/zoom/${p.s}.jpg`;
+  im.onload=()=>{ natW=im.naturalWidth; natH=im.naturalHeight; fit(); };
+}
+function openLb(slug){
+  const i=ALL.findIndex(p=>p.s===slug);
+  lb.classList.add('open'); document.body.style.overflow='hidden'; show(i<0?0:i);
+}
+function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+
+document.addEventListener('click',e=>{
+  const f=e.target.closest('figure.panel');
+  if(f) openLb(f.dataset.slug);
+});
+document.getElementById('lb-close').onclick=closeLb;
+document.getElementById('lb-prev').onclick=e=>{e.stopPropagation();show(idx-1);};
+document.getElementById('lb-next').onclick=e=>{e.stopPropagation();show(idx+1);};
+document.getElementById('lb-fit').onclick=fit;
+function zoomAt(cx,cy,factor){
+  const ns=Math.min(Math.max(scale*factor,minScale),6);
+  const k=ns/scale;
+  tx=cx-(cx-tx)*k; ty=cy-(cy-ty)*k; scale=ns; clampPan(); apply();
+}
+document.getElementById('lb-zin').onclick=()=>zoomAt(stage.clientWidth/2,stage.clientHeight/2,1.5);
+document.getElementById('lb-zout').onclick=()=>zoomAt(stage.clientWidth/2,stage.clientHeight/2,1/1.5);
+
+stage.addEventListener('wheel',e=>{
+  e.preventDefault();
+  zoomAt(e.offsetX,e.offsetY, e.deltaY<0?1.18:1/1.18);
+},{passive:false});
+im.addEventListener('dblclick',e=>{
+  const r=stage.getBoundingClientRect();
+  zoomAt(e.clientX-r.left,e.clientY-r.top, scale<minScale*2.5?2.2:0.01);
+});
+
+/* drag + touch */
+let drag=null, pinch=null;
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.lb-arrow'))return;
+  stage.setPointerCapture(e.pointerId);
+  if(pinch===null && drag===null) drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  else if(drag && pinch===null){ pinch={a:drag,b:{id:e.pointerId,x:e.clientX,y:e.clientY}}; drag=null; }
+  stage.classList.add('grabbing');
+});
+stage.addEventListener('pointermove',e=>{
+  if(drag && e.pointerId===drag.id){
+    tx+=e.clientX-drag.x; ty+=e.clientY-drag.y;
+    drag.x=e.clientX; drag.y=e.clientY; clampPan(); apply();
+  } else if(pinch){
+    const p=pinch, t=(e.pointerId===p.a.id)?p.a:(e.pointerId===p.b.id?p.b:null);
+    if(!t)return;
+    const d0=Math.hypot(p.a.x-p.b.x,p.a.y-p.b.y);
+    t.x=e.clientX; t.y=e.clientY;
+    const d1=Math.hypot(p.a.x-p.b.x,p.a.y-p.b.y);
+    const r=stage.getBoundingClientRect();
+    zoomAt((p.a.x+p.b.x)/2-r.left,(p.a.y+p.b.y)/2-r.top, d1/d0);
+  }
+});
+function endPointer(e){
+  if(drag&&e.pointerId===drag.id)drag=null;
+  if(pinch&&(e.pointerId===pinch.a.id||e.pointerId===pinch.b.id))pinch=null;
+  if(!drag&&!pinch)stage.classList.remove('grabbing');
+}
+stage.addEventListener('pointerup',endPointer);
+stage.addEventListener('pointercancel',endPointer);
+
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft')show(idx-1);
+  if(e.key==='ArrowRight')show(idx+1);
+});
+window.addEventListener('resize',()=>{ if(lb.classList.contains('open')&&natW)fit(); });
+</script>
+</body>
+</html>
