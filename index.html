@@ -307,7 +307,7 @@ document.querySelectorAll('.grid').forEach(g=>{
     f.className='panel'+(p.full?' full':''); f.dataset.slug=p.s;
     f.style.width=p.wp+'%';
     const tier=p.web?'web':'thumb';
-    f.innerHTML = `<div class="imgwrap"><img loading="lazy" src="img/${tier}/${p.s}.jpg" alt="${p.gr}"></div>
+    f.innerHTML = `<div class="imgwrap"><img loading="lazy" src="${tier}/${p.s}.jpg" alt="${p.gr}"></div>
       <figcaption><span><span class="gr">${p.gr}</span><span class="en">${p.en}</span></span><span class="n">${p.n}</span></figcaption>`;
     g.appendChild(f);
   });
