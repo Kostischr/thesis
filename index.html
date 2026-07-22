@@ -394,11 +394,15 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
 
 /* τίτλος εξωφύλλου: πετάγεται από κάτω στο scroll, σταματά στην αφετηρία του */
 const heroEl=document.querySelector('.hero'), heroText=document.querySelector('.hero-text');
+let lastY=window.scrollY;
 function heroScroll(){
+  const y=window.scrollY, goingUp=y<lastY-1; lastY=y;
   if(window.innerWidth<=800){heroText.classList.remove('pinned','hid');return;}
+  // στο σκρολ προς τα πάνω ο τίτλος δεν ακολουθεί — μένει στη θέση του
+  if(goingUp){heroText.classList.remove('pinned','hid');return;}
   const heroBottom=heroEl.offsetTop+heroEl.offsetHeight;
-  const viewBottom=window.scrollY+window.innerHeight;
-  if(window.scrollY<=2){heroText.classList.add('pinned','hid');}
+  const viewBottom=y+window.innerHeight;
+  if(y<=2){heroText.classList.add('pinned','hid');}
   else if(viewBottom<heroBottom){heroText.classList.add('pinned');heroText.classList.remove('hid');}
   else{heroText.classList.remove('pinned','hid');}
 }
