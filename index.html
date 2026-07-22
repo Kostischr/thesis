@@ -28,8 +28,8 @@ body.lang-en span.en,body.lang-en a.en{display:inline}
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:rgba(250,249,247,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;text-decoration:none}
-nav{display:flex;gap:1.4rem;align-items:center}
-nav a{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+nav{display:flex;gap:1.05rem;align-items:center}
+nav a{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);white-space:nowrap}
 nav a:hover{color:var(--ink)}
 #langBtn{border:1px solid var(--line);background:none;font:inherit;font-size:.72rem;letter-spacing:.1em;padding:.3rem .7rem;cursor:pointer;color:var(--muted)}
 #langBtn:hover{color:var(--ink);border-color:var(--ink)}
@@ -74,6 +74,9 @@ h2{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:300;letter-spacing:.02em}
 .feature{margin:0 0 1.6rem}
 .grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:1.6rem 1.4rem;margin-bottom:1.6rem}
 .grid figure.panel{width:31.5%}
+/* εικόνες μακέτας — ενιαία πλακίδια, χωρίς παραμόρφωση από κάθετες λήψεις */
+.grid figure.panel.maq .imgwrap{aspect-ratio:4/3}
+.grid figure.panel.maq img{width:100%;height:100%;object-fit:cover}
 @media(max-width:700px){
   .grid figure.panel{width:47% !important}
   .grid figure.panel.full{width:100% !important}
@@ -119,8 +122,9 @@ footer a:hover{border-color:var(--ink);color:var(--ink)}
     <a class="navlink" href="#c1"><span class="gr">Εισαγωγή</span><span class="en">Introduction</span></a>
     <a class="navlink" href="#c2"><span class="gr">Ανάλυση</span><span class="en">Analysis</span></a>
     <a class="navlink" href="#c3"><span class="gr">Πρόταση</span><span class="en">Proposal</span></a>
-    <a class="navlink" href="#c4">1:500</a>
-    <a class="navlink" href="#c5">1:250</a>
+    <a class="navlink" href="#c4"><span class="gr">Η Γλώσσα των Όγκων</span><span class="en">The Language of Volumes</span></a>
+    <a class="navlink" href="#c5"><span class="gr">Το Σπίτι &amp; η Γειτονιά</span><span class="en">The House &amp; the Neighbourhood</span></a>
+    <a class="navlink" href="#c6"><span class="gr">Μακέτα</span><span class="en">Model</span></a>
     <button id="langBtn">EN</button>
   </nav>
 </header>
@@ -193,7 +197,7 @@ footer a:hover{border-color:var(--ink);color:var(--ink)}
 
 <section class="chapter" id="c3">
   <div class="ch-head"><span class="ch-num">03</span>
-    <h2><span class="gr">Πρόταση — Κεντρική Ιδέα</span><span class="en">Proposal — Central Idea</span></h2>
+    <h2><span class="gr">Πρόταση — Κεντρική Ιδέα (κλίμακα 1:1000)</span><span class="en">Proposal — Central Idea (scale 1:1000)</span></h2>
   </div>
   <p class="ch-desc gr">Ο διαγώνιος άξονας ως ραχοκοκαλιά της παρέμβασης· το όριο ιδιωτικού και δημόσιου, το δομημένο και το αδόμητο, οι εσωτερικές αυλές ως πυρήνες της συλλογικής κατοίκησης.</p>
   <p class="ch-desc en">The diagonal axis as the backbone of the intervention; the boundary between private and public, built and unbuilt, and the internal courtyards as cores of collective dwelling.</p>
@@ -206,7 +210,7 @@ footer a:hover{border-color:var(--ink);color:var(--ink)}
 
 <section class="chapter" id="c4">
   <div class="ch-head"><span class="ch-num">04</span>
-    <h2><span class="gr">Κλίμακα 1:500</span><span class="en">Scale 1:500</span></h2>
+    <h2><span class="gr">Η Γλώσσα των Όγκων (κλίμακα 1:500)</span><span class="en">The Language of Volumes (scale 1:500)</span></h2>
   </div>
   <p class="ch-desc gr">Τοπογραφικό, κατόψεις ισογείου και ορόφου, εργαστήρια, το πράσινο ως εργαλείο χειρισμού του μικροκλίματος και όψεις του συνόλου.</p>
   <p class="ch-desc en">Topographic plan, ground and upper floor plans, workshops, greenery as a tool for shaping the microclimate, and elevations of the ensemble.</p>
@@ -219,7 +223,7 @@ footer a:hover{border-color:var(--ink);color:var(--ink)}
 
 <section class="chapter" id="c5">
   <div class="ch-head"><span class="ch-num">05</span>
-    <h2><span class="gr">Κλίμακα 1:250 — 1:100</span><span class="en">Scale 1:250 — 1:100</span></h2>
+    <h2><span class="gr">Το Σπίτι &amp; η Γειτονιά (κλίμακα 1:250 — 1:100)</span><span class="en">The House &amp; the Neighbourhood (scale 1:250 — 1:100)</span></h2>
   </div>
   <p class="ch-desc gr">Οι κατοικίες σε μεγέθυνση: κατόψεις, τομές, όψεις και η τυπολογία της κατοικίας με την εσωτερική αυλή.</p>
   <p class="ch-desc en">The dwellings up close: plans, sections, elevations and the courtyard-house typology.</p>
@@ -228,6 +232,23 @@ footer a:hover{border-color:var(--ink);color:var(--ink)}
     <figcaption><span><span class="gr">Κατοικίες — όψεις, τομές, αξονομετρικό</span><span class="en">Dwellings — elevations, sections, axonometric</span></span><span class="n">28</span></figcaption>
   </figure>
   <div class="grid" data-section="5"></div>
+</section>
+
+<section class="chapter" id="c6">
+  <div class="ch-head"><span class="ch-num">06</span>
+    <h2><span class="gr">Μακέτα</span><span class="en">The Model</span></h2>
+  </div>
+  <p class="ch-desc gr">Η πρόταση σε φυσική μορφή: οι δύο τελικές μακέτες σε κάτοψη, στις κλίμακες 1:500 και 1:1000.</p>
+  <p class="ch-desc en">The proposal in physical form: the two final models in plan, at 1:500 and 1:1000.</p>
+  <figure class="panel feature" data-slug="maq-500-h">
+    <div class="imgwrap"><img loading="lazy" src="web/maq-500-h.jpg" alt="Μακέτα κάτοψη 1:500"></div>
+    <figcaption><span><span class="gr">Μακέτα — κάτοψη 1:500</span><span class="en">Model — plan 1:500</span></span><span class="n">1:500</span></figcaption>
+  </figure>
+  <figure class="panel feature" data-slug="maq-1000-b">
+    <div class="imgwrap"><img loading="lazy" src="web/maq-1000-b.jpg" alt="Μακέτα κάτοψη 1:1000"></div>
+    <figcaption><span><span class="gr">Μακέτα — κάτοψη 1:1000</span><span class="en">Model — plan 1:1000</span></span><span class="n">1:1000</span></figcaption>
+  </figure>
+  <div class="grid" data-maq="1"></div>
 </section>
 
 </main>
@@ -299,25 +320,57 @@ const FEATURED = [
  {s:'28-pinakida-katoikies-1', n:'28', gr:'Κατοικίες — όψεις, τομές, αξονομετρικό', en:'Dwellings — elevations, sections, axonometric'}
 ];
 
-/* build grids */
-document.querySelectorAll('.grid').forEach(g=>{
-  const sec = +g.dataset.section;
-  PANELS.filter(p=>p.sec===sec).forEach(p=>{
-    const f = document.createElement('figure');
-    f.className='panel'+(p.full?' full':''); f.dataset.slug=p.s;
-    f.style.width=p.wp+'%';
-    const tier=p.web?'web':'thumb';
-    f.innerHTML = `<div class="imgwrap"><img loading="lazy" src="${tier}/${p.s}.jpg" alt="${p.gr}"></div>
-      <figcaption><span><span class="gr">${p.gr}</span><span class="en">${p.en}</span></span><span class="n">${p.n}</span></figcaption>`;
-    g.appendChild(f);
-  });
+/* μακέτες εργασίας — μπαίνουν στις αντίστοιχες κατηγορίες (Ανάλυση & 1:500) */
+const MAQ_ANALYSIS = [
+ {s:'maq-1000-c', wp:31.5, gr:'Μακέτα 1:1000 — εργασία', en:'Model 1:1000 — process'},
+ {s:'maq-1000-d', wp:31.5, gr:'Μακέτα 1:1000 — εργασία', en:'Model 1:1000 — process'}
+];
+const MAQ_500 = [
+ {s:'maq-500-a', wp:31.5, gr:'Μακέτα 1:500 — εργασία', en:'Model 1:500 — process'},
+ {s:'maq-500-f', wp:31.5, gr:'Μακέτα 1:500 — εργασία', en:'Model 1:500 — process'}
+];
+/* τελική μακέτα — δύο κύριες κατόψεις (1:500 πρώτη) + οι υπόλοιπες τελικές */
+const MAQ_FEATURE = [
+ {s:'maq-500-h',  n:'1:500',  gr:'Μακέτα — κάτοψη 1:500',  en:'Model — plan 1:500'},
+ {s:'maq-1000-b', n:'1:1000', gr:'Μακέτα — κάτοψη 1:1000', en:'Model — plan 1:1000'}
+];
+const MAQ_GRID = [
+ {s:'maq-500-g',     wp:31.5, gr:'Μακέτα 1:500 — κάτοψη', en:'Model 1:500 — plan'},
+ {s:'maq-main-500',  wp:31.5, gr:'Μακέτα 1:500 — προοπτικό', en:'Model 1:500 — perspective'},
+ {s:'maq-500-b',     wp:31.5, gr:'Μακέτα 1:500 — λήψη', en:'Model 1:500 — view'},
+ {s:'maq-500-c',     wp:31.5, gr:'Μακέτα 1:500 — λήψη', en:'Model 1:500 — view'},
+ {s:'maq-500-d',     wp:31.5, gr:'Μακέτα 1:500 — λήψη', en:'Model 1:500 — view'},
+ {s:'maq-500-e',     wp:31.5, gr:'Μακέτα 1:500 — λήψη', en:'Model 1:500 — view'},
+ {s:'maq-main-1000', wp:31.5, gr:'Μακέτα 1:1000 — προοπτικό', en:'Model 1:1000 — perspective'}
+];
+
+function makeFig(p,tier){
+  const f=document.createElement('figure');
+  f.className='panel'+(p.full?' full':'')+(p.s.startsWith('maq')?' maq':''); f.dataset.slug=p.s;
+  f.style.width=(p.wp||31.5)+'%';
+  const t=tier||(p.web?'web':'thumb');
+  const num=p.n?`<span class="n">${p.n}</span>`:'';
+  f.innerHTML=`<div class="imgwrap"><img loading="lazy" src="${t}/${p.s}.jpg" alt="${p.gr}"></div>
+    <figcaption><span><span class="gr">${p.gr}</span><span class="en">${p.en}</span></span>${num}</figcaption>`;
+  return f;
+}
+
+/* build grids: πινακίδες + μακέτες εργασίας στις αντίστοιχες ενότητες */
+const EXTRA={3:MAQ_ANALYSIS, 4:MAQ_500};
+document.querySelectorAll('.grid[data-section]').forEach(g=>{
+  const sec=+g.dataset.section;
+  PANELS.filter(p=>p.sec===sec).forEach(p=>g.appendChild(makeFig(p)));
+  (EXTRA[sec]||[]).forEach(p=>g.appendChild(makeFig(p)));
 });
 
-/* ordered list for lightbox navigation (presentation order) */
-const ALL = [...PANELS, ...FEATURED].sort((a,b)=>{
-  const ka=a.n.replace(/[^0-9]/g,''), kb=b.n.replace(/[^0-9]/g,'');
-  return (+ka)-(+kb) || a.n.localeCompare(b.n);
-});
+/* build maquette grid (τελικές) */
+const maqGrid=document.querySelector('.grid[data-maq]');
+if(maqGrid) MAQ_GRID.forEach(p=>maqGrid.appendChild(makeFig(p)));
+
+/* lightbox order = σειρά εμφάνισης στη σελίδα */
+const META={};
+[...PANELS,...FEATURED,...MAQ_ANALYSIS,...MAQ_500,...MAQ_FEATURE,...MAQ_GRID].forEach(p=>META[p.s]=p);
+const ALL=[...document.querySelectorAll('figure.panel')].map(f=>META[f.dataset.slug]).filter(Boolean);
 
 /* η σελίδα ανοίγει πάντα στην αρχή — αγνόησε τυχόν #άγκυρα στο λινκ */
 if(location.hash){
@@ -380,7 +433,8 @@ function show(i){
   idx=(i+ALL.length)%ALL.length;
   const p=ALL[idx];
   const en=document.body.classList.contains('lang-en');
-  cap.textContent=`${p.n} — ${en?p.en:p.gr}`;
+  const txt=en?p.en:p.gr;
+  cap.textContent=p.n?`${p.n} — ${txt}`:txt;
   im.src='';
   im.src=`zoom/${p.s}.jpg`;
   im.onload=()=>{ natW=im.naturalWidth; natH=im.naturalHeight; fit(); };
